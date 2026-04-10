@@ -1,0 +1,333 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --brand-green: #32b453;
+  --light-green: #59cf77;
+  --black: #191c24;
+  --body-gray: #8a8e99;
+  --link-gray: #707480;
+  --border-fill: rgba(7, 17, 46, 0.06);
+  --white: #fff;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--black);
+  background: #e8eaef;
+  -webkit-tap-highlight-color: transparent;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Nunito', 'Inter', sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+.gradient-brand {
+  background: linear-gradient(180deg, var(--light-green) 0%, var(--brand-green) 100%);
+}
+
+.gradient-brand-text {
+  background: linear-gradient(180deg, var(--light-green) 0%, var(--brand-green) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mobile-app {
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  background: var(--white);
+  position: relative;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.08);
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding-top: var(--safe-top);
+  padding-bottom: calc(12px + var(--safe-bottom));
+}
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 20px 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.status-bar.light {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.status-bar.dark {
+  color: var(--black);
+}
+
+.status-icons {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 12px;
+}
+
+.home-indicator {
+  width: 36%;
+  max-width: 160px;
+  height: 5px;
+  background: var(--black);
+  border-radius: 100px;
+  margin: 8px auto 0;
+  opacity: 0.35;
+}
+
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 18px 24px;
+  border-radius: 999px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 2px 1px rgba(11, 19, 36, 0.1),
+    0 4px 12px rgba(11, 19, 36, 0.2),
+    0 0 0 4px var(--brand-green);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--light-green), var(--brand-green));
+  border-radius: inherit;
+}
+
+.btn-primary > span,
+.btn-primary svg {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  box-shadow: 0 0 0 4px var(--body-gray);
+}
+
+.btn-primary:disabled::before {
+  background: linear-gradient(180deg, var(--body-gray), var(--link-gray));
+}
+
+.btn-dark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 18px 24px;
+  border-radius: 999px;
+  background: var(--black);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.btn-green-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 18px 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-green-outline::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--light-green), var(--brand-green));
+  border-radius: inherit;
+}
+
+.btn-green-outline span,
+.btn-green-outline svg {
+  position: relative;
+  z-index: 1;
+}
+
+.icon-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 999px;
+  border: 3px solid var(--border-fill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 1px 1px rgba(11, 19, 36, 0.1),
+    0 6px 12px rgba(11, 19, 36, 0.08);
+  flex-shrink: 0;
+}
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.progress-pills {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+  height: 8px;
+}
+
+.progress-pills .pill {
+  flex: 1;
+  border-radius: 99px;
+  background: var(--border-fill);
+  box-shadow: inset 0 2px 8px rgba(11, 19, 36, 0.12);
+}
+
+.progress-pills .pill.done {
+  background: linear-gradient(180deg, var(--light-green), var(--brand-green));
+  box-shadow: none;
+}
+
+.step-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--body-gray);
+  min-width: 2.5rem;
+  text-align: right;
+}
+
+.selection-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 16px 16px 20px;
+  border-radius: 20px;
+  border: 3px solid var(--border-fill);
+  text-align: left;
+  width: 100%;
+  transition: border-color 0.15s;
+}
+
+.selection-card.selected {
+  border-color: var(--light-green);
+}
+
+.selection-card .check {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 3px solid var(--border-fill);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 2px rgba(11, 19, 36, 0.08);
+}
+
+.selection-card.selected .check {
+  border-color: var(--brand-green);
+  background: linear-gradient(180deg, var(--light-green), var(--brand-green));
+  color: white;
+  box-shadow: 0 0 0 3px var(--brand-green);
+}
+
+.selection-card .label {
+  flex: 1;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.selection-card .thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 8px calc(10px + var(--safe-bottom));
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border-fill);
+  z-index: 50;
+}
+
+.bottom-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--body-gray);
+  padding: 6px 12px;
+  border-radius: 12px;
+}
+
+.bottom-nav a.active {
+  color: var(--brand-green);
+}
+
+.app-main {
+  padding-bottom: 88px;
+}
